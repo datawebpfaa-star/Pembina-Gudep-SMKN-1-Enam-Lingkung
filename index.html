@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Invictos Kerabat,Teman Dekat,Dll</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:radial-gradient(circle at top,#1a1a1a,#000);color:white;overflow:hidden}
+
+/* PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.p{position:absolute;width:3px;height:3px;background:gold;border-radius:50%;opacity:.6;animation:float 10s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}
+
+/* Opening */
+.opening{position:fixed;width:100%;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#000,#111);z-index:10;text-align:center}
+.opening img{width:90px;margin-bottom:15px;border-radius:50%;box-shadow:0 0 20px gold}
+.opening h1{font-size:2.8rem;color:gold;text-shadow:0 0 25px gold}
+.opening p{margin:15px 0;opacity:.8}
+
+.btn{padding:14px 28px;background:linear-gradient(45deg,gold,#ffd700);border:none;border-radius:30px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px gold}
+
+/* Main */
+.main{display:none;height:100vh;overflow:auto;padding:20px;text-align:center;position:relative;z-index:2}
+.show{animation:openAnim 1.2s ease forwards}
+@keyframes openAnim{from{opacity:0;transform:scale(.8) translateY(80px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+.card{max-width:420px;margin:auto;padding:25px;border-radius:20px;background:linear-gradient(145deg,#111,#1c1c1c);box-shadow:0 0 40px rgba(255,215,0,.3);position:relative}
+
+.logo{
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  width:55px;
+  box-shadow:0 0 10px gold;
+  border-radius:50%;
+}
+
+h2{font-size:2.2rem;letter-spacing:2px}
+.gold{color:gold;text-shadow:0 0 15px gold}
+.subtitle{font-style:italic;color:gold;margin:10px 0}
+.date{margin:15px 0;font-size:1.2rem}
+.circle{display:inline-block;padding:10px 18px;border-radius:50%;border:2px solid gold;color:gold;margin:0 10px}
+.info{margin-top:15px;opacity:.9}
+
+.actions{margin-top:20px}
+.actions a{display:block;margin:10px auto;padding:12px;width:80%;border-radius:30px;background:linear-gradient(45deg,gold,#ffcc00);color:black;text-decoration:none;font-weight:bold;box-shadow:0 0 15px gold}
+
+</style>
+</head>
+<body>
+
+<!-- particles -->
+<div id="particles"></div>
+
+<!-- Opening -->
+<div class="opening" id="open">
+  <img src="logo.png" alt="logo">
+  <h1>ANDA DIUNDANG</h1>
+  <p>Employee Farewell Party Invictos<br>Untuk Kerabat, Teman Dekat & Dll</p>
+  <button class="btn" onclick="buka()">Buka Undangan</button>
+</div>
+
+<!-- Main -->
+<div class="main" id="main">
+  <div class="card">
+
+    <img src="logo.png" class="logo">
+
+    <p style="opacity:.6">YOU ARE INVITED TO</p>
+
+    <h2>EMPLOYEE</h2>
+    <h2>FAREWELL</h2>
+
+    <div class="subtitle">Party</div>
+
+    <h3 class="gold">INVICTOS</h3>
+
+    <div class="date">
+      KAMIS <span class="circle">30</span> APRIL 2026
+    </div>
+
+    <p>TO:</p>
+    <p>KERABAT, TEMAN TERDEKAT</p>
+
+    <div class="info">
+      📍 SMKN 1 ENAM LINGKUNG<br>
+      ⏰ 10.00 - 18.00 WIB
+    </div>
+
+    <div class="actions">
+      <a href="https://www.google.com/maps/search/?api=1&query=SMKN+1+Enam+Lingkung" target="_blank">📍 Buka Lokasi</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function buka(){
+  window.location.href='undangan.png';
+}
+
+// generate particles
+for(let i=0;i<60;i++){
+  let p=document.createElement('div');
+  p.className='p';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(5+Math.random()*10)+'s';
+  document.getElementById('particles').appendChild(p);
+}
+</script>
+
+</body>
+</html>
